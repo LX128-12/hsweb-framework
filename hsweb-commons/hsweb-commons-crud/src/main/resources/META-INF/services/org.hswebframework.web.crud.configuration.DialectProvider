@@ -1,0 +1,6 @@
+org.hswebframework.web.crud.configuration.kingbase.KingbaseMysqlDialectProvider
+org.hswebframework.web.crud.configuration.kingbase.KingbaseMysqlUnderscoreDialectProvider
+org.hswebframework.web.crud.configuration.kingbase.KingbaseOracleDialectProvider
+org.hswebframework.web.crud.configuration.kingbase.KingbaseOracleUnderscoreDialectProvider
+org.hswebframework.web.crud.configuration.kingbase.KingbaseSqlServerDialectProvider
+org.hswebframework.web.crud.configuration.kingbase.KingbaseSqlServerUnderscoreDialectProvider
