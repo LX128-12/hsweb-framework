@@ -1,0 +1,2 @@
+org.springframework.r2dbc.core.binding.BindMarkersFactoryResolver$BindMarkerFactoryProvider=org.hswebframework.web.crud.configuration.kingbase.KingbaseBindMarkerFactoryProvider
+org.springframework.data.r2dbc.dialect.DialectResolver$R2dbcDialectProvider=org.hswebframework.web.crud.configuration.kingbase.KingbaseR2dbcDialectProvider

@@ -310,5 +310,14 @@ public class CommonErrorControllerAdvice {
             .map(msg -> ResponseMessage.error(400, "duplicate_key", msg));
     }
 
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Mono<ResponseMessage<Object>> handleException(
+        org.hswebframework.ezorm.rdb.exception.DuplicateKeyException e) {
+        return LocaleUtils
+            .resolveMessageReactive("error.duplicate_key")
+            .map(msg -> ResponseMessage.error(400, "duplicate_key", msg));
+    }
+
 
 }

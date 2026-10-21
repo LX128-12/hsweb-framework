@@ -91,15 +91,24 @@
         <cglib.version>3.2.2</cglib.version>
         <aspectj.version>1.6.12</aspectj.version>
 
-        <hsweb.ezorm.version>4.2.2-SNAPSHOT</hsweb.ezorm.version>
+        <hsweb.ezorm.version>4.2.1</hsweb.ezorm.version>
         <hsweb.utils.version>3.0.4</hsweb.utils.version>
         <hsweb.expands.version>3.0.2</hsweb.expands.version>
         <swagger.version>2.7.0</swagger.version>
 
         <r2dbc.version>Borca-SR2</r2dbc.version>
+        <r2dbc.postgresql.version>1.0.7.RELEASE</r2dbc.postgresql.version>
+        <kingbase.r2dbc.driver.version>1.2.0.BUILD-SNAPSHOT</kingbase.r2dbc.driver.version>
     </properties>
 
     <profiles>
+        <profile>
+            <id>kingbase-r2dbc</id>
+            <properties>
+                <!-- The local fork registers the r2dbc:kingbase ConnectionFactoryProvider. -->
+                <r2dbc.postgresql.version>${kingbase.r2dbc.driver.version}</r2dbc.postgresql.version>
+            </properties>
+        </profile>
         <profile>
             <id>release</id>
             <build>
@@ -416,7 +425,7 @@
             <dependency>
                 <groupId>org.postgresql</groupId>
                 <artifactId>r2dbc-postgresql</artifactId>
-                <version>1.0.7.RELEASE</version>
+                <version>${r2dbc.postgresql.version}</version>
             </dependency>
 
             <dependency>
