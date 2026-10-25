@@ -11,6 +11,7 @@ import org.hswebframework.web.crud.configuration.EasyormProperties;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 public class KingbaseDialectProviderTest {
@@ -41,6 +42,24 @@ public class KingbaseDialectProviderTest {
         assertTrue(schema instanceof KingbaseMysqlSchemaMetadata);
     }
 
+
+    @Test
+    public void shouldRejectUnregisteredDialectName() {
+        EasyormProperties properties = new EasyormProperties();
+        String dialectName = "kingbase-not-registered";
+        System.out.println("[方言接入异常] 配置 easyorm.dialect=" + dialectName);
+
+        UnsupportedOperationException exception = assertThrows(
+            UnsupportedOperationException.class,
+            () -> properties.setDialect(dialectName)
+        );
+        System.out.println("[实际异常] " + exception.getClass().getName() + ": " + exception.getMessage());
+        assertTrue(exception.getMessage().contains("unsupported dialect : " + dialectName));
+        assertTrue(exception.getMessage().contains("all alive dialect :"));
+        assertTrue(exception.getMessage().contains("kingbase-mysql"));
+        assertTrue(exception.getMessage().contains("kingbase-oracle"));
+        System.out.println("[验证结果] 未注册方言被拒绝，异常提示配置名称及当前可用方言，测试通过");
+    }
 
     @Test
     public void shouldResolveOracleDialectThroughSpi() {
