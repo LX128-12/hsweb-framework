@@ -112,8 +112,8 @@
         </dependency>
 
         <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>r2dbc-postgresql</artifactId>
+            <groupId>${r2dbc.driver.groupId}</groupId>
+            <artifactId>${r2dbc.driver.artifactId}</artifactId>
             <scope>test</scope>
         </dependency>
 

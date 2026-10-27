@@ -97,17 +97,36 @@
         <swagger.version>2.7.0</swagger.version>
 
         <r2dbc.version>Borca-SR2</r2dbc.version>
-        <r2dbc.postgresql.version>1.0.7.RELEASE</r2dbc.postgresql.version>
-        <kingbase.r2dbc.driver.version>1.2.0.BUILD-SNAPSHOT</kingbase.r2dbc.driver.version>
+        <kingbase.r2dbc.driver.version>main-SNAPSHOT</kingbase.r2dbc.driver.version>
     </properties>
 
     <profiles>
         <profile>
             <id>kingbase-r2dbc</id>
+            <!-- Activate by default and alongside other profiles, including release. -->
+            <activation>
+                <property>
+                    <name>!kingbase.r2dbc.disabled</name>
+                </property>
+            </activation>
             <properties>
-                <!-- The local fork registers the r2dbc:kingbase ConnectionFactoryProvider. -->
-                <r2dbc.postgresql.version>${kingbase.r2dbc.driver.version}</r2dbc.postgresql.version>
+                <r2dbc.driver.groupId>com.github.zz97523</r2dbc.driver.groupId>
+                <r2dbc.driver.artifactId>r2dbc-kingbase</r2dbc.driver.artifactId>
+                <r2dbc.driver.version>${kingbase.r2dbc.driver.version}</r2dbc.driver.version>
             </properties>
+            <repositories>
+                <repository>
+                    <id>jitpack</id>
+                    <url>https://jitpack.io</url>
+                    <releases>
+                        <enabled>true</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                        <updatePolicy>always</updatePolicy>
+                    </snapshots>
+                </repository>
+            </repositories>
         </profile>
         <profile>
             <id>release</id>
@@ -423,9 +442,9 @@
             </dependency>
 
             <dependency>
-                <groupId>org.postgresql</groupId>
-                <artifactId>r2dbc-postgresql</artifactId>
-                <version>${r2dbc.postgresql.version}</version>
+                <groupId>${r2dbc.driver.groupId}</groupId>
+                <artifactId>${r2dbc.driver.artifactId}</artifactId>
+                <version>${r2dbc.driver.version}</version>
             </dependency>
 
             <dependency>
