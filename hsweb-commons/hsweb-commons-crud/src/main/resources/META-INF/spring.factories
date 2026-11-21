@@ -1,0 +1,3 @@
+org.springframework.r2dbc.core.binding.BindMarkersFactoryResolver$BindMarkerFactoryProvider=org.hswebframework.web.crud.configuration.kingbaseES.KingbaseBindMarkerFactoryProvider
+org.springframework.data.r2dbc.dialect.DialectResolver$R2dbcDialectProvider=org.hswebframework.web.crud.configuration.kingbaseES.KingbaseR2dbcDialectProvider
+org.springframework.boot.autoconfigure.AutoConfigurationImportFilter=org.hswebframework.web.crud.configuration.kingbaseES.xa.KingbaseJdbcXaImportFilter

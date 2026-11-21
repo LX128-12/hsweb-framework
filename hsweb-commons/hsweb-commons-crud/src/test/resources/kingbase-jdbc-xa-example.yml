@@ -1,0 +1,28 @@
+# Example only: this file is not loaded automatically.
+# Replace entity names with application entities scanned by @EnableEasyormRepository(nonReactive = true).
+easyorm:
+  dialect: kingbase-mysql
+  default-schema: public
+  auto-ddl: false
+  xa:
+    enabled: true
+    transaction-manager-id: hsweb-kingbase-xa
+    log-directory: ./data/kingbase-xa
+    default-datasource: users
+    datasources:
+      users:
+        url: jdbc:kingbase8://127.0.0.1:54321/test
+        username: system
+        password: ${KINGBASE_JDBC_PASSWORD:1234}
+        dialect: kingbase-mysql
+        schema: public
+        pool-size: 2
+      authorizations:
+        url: jdbc:kingbase8://127.0.0.1:54322/test
+        username: system
+        password: ${KINGBASE_JDBC_PASSWORD:1234}
+        dialect: kingbase-oracle
+        schema: public
+        pool-size: 2
+        entities:
+          - org.hswebframework.web.crud.configuration.kingbaseES.xa.fixture.FrameworkXaAuthorization

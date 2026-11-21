@@ -261,4 +261,13 @@ public class CommonWebMvcErrorControllerAdvice {
                                      LocaleUtils.resolveMessage("error.duplicate_key"));
     }
 
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseMessage<Object> handleException(
+        org.hswebframework.ezorm.rdb.exception.DuplicateKeyException e) {
+        return ResponseMessage.error(400,
+                                     "duplicate_key",
+                                     LocaleUtils.resolveMessage("error.duplicate_key"));
+    }
+
 }

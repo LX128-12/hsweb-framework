@@ -1,0 +1,3 @@
+org.hswebframework.web.crud.configuration.kingbaseES.KingbaseMysqlDialectProvider
+org.hswebframework.web.crud.configuration.kingbaseES.KingbaseOracleDialectProvider
+org.hswebframework.web.crud.configuration.kingbaseES.KingbaseSqlServerDialectProvider
