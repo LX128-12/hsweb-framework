@@ -113,6 +113,14 @@
         </dependency>
 
 
+        <dependency>
+            <groupId>org.hswebframework.web</groupId>
+            <artifactId>hsweb-commons-crud</artifactId>
+            <version>${project.version}</version>
+            <type>test-jar</type>
+            <classifier>kingbase-test-support</classifier>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
 </project>
